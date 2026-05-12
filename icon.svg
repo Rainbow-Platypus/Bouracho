@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- paper background -->
+  <rect width="512" height="512" rx="112" fill="#FAF7F0"/>
+
+  <!-- subtle grain -->
+  <g opacity="0.6">
+    <circle cx="120" cy="170" r="2" fill="#1A1A1A" fill-opacity="0.05"/>
+    <circle cx="380" cy="120" r="2" fill="#1A1A1A" fill-opacity="0.05"/>
+    <circle cx="80" cy="380" r="2" fill="#1A1A1A" fill-opacity="0.05"/>
+    <circle cx="430" cy="390" r="2" fill="#1A1A1A" fill-opacity="0.05"/>
+    <circle cx="256" cy="450" r="2" fill="#1A1A1A" fill-opacity="0.05"/>
+  </g>
+
+  <!-- hand-drawn "B" in Caveat style, as a stroked path -->
+  <path d="M 170 130
+           C 165 150, 162 280, 170 380
+           C 175 395, 195 400, 215 398
+           C 280 392, 340 372, 348 326
+           C 354 290, 320 268, 270 264
+           C 320 258, 360 232, 354 196
+           C 348 150, 290 130, 230 134
+           C 200 136, 178 130, 170 130 Z"
+        fill="none" stroke="#E85D3C" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- star doodle accent -->
+  <path d="M 370 130 L 380 152 L 404 156 L 386 172 L 392 196 L 370 184 L 348 196 L 354 172 L 336 156 L 360 152 Z"
+        fill="none" stroke="#E85D3C" stroke-width="6" stroke-linejoin="round"/>
+</svg>

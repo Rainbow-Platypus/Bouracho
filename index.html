@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Bouracho</title>
+
+<!-- Viewport: viewport-fit=cover unlocks env(safe-area-inset-*); user-scalable=no kills accidental zoom -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1" />
+
+<!-- iOS PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Bouracho" />
+<link rel="apple-touch-icon" href="icon.svg" />
+
+<!-- Generic + Android PWA -->
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#FAF7F0" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100dvh;
+    background: #FAF7F0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  /* Inputs need text selection */
+  input, textarea { -webkit-user-select: text; user-select: text; touch-action: auto; }
+  #root { width: 100%; height: 100%; }
+
+  /* hide scrollbars on scrollable areas */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  /* paper texture utility */
+  .paper-grain {
+    background-image:
+      radial-gradient(circle at 25% 35%, rgba(0,0,0,0.012) 0, transparent 1.5px),
+      radial-gradient(circle at 75% 65%, rgba(0,0,0,0.014) 0, transparent 1.5px),
+      radial-gradient(circle at 50% 85%, rgba(0,0,0,0.010) 0, transparent 2px);
+    background-size: 7px 7px, 9px 9px, 13px 13px;
+  }
+  .paper-grain-dark {
+    background-image:
+      radial-gradient(circle at 25% 35%, rgba(255,255,255,0.025) 0, transparent 1.5px),
+      radial-gradient(circle at 75% 65%, rgba(255,255,255,0.020) 0, transparent 1.5px);
+    background-size: 7px 7px, 9px 9px;
+  }
+
+  /* keyframes lifted from the prototype */
+  @keyframes draw-card {
+    0%   { transform: translateY(140px) rotate(-8deg) scale(0.92); opacity: 0; }
+    60%  { transform: translateY(-10px) rotate(2deg) scale(1.02); opacity: 1; }
+    100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  }
+  @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(232,93,60,0.5); }
+    100% { box-shadow: 0 0 0 18px rgba(232,93,60,0); }
+  }
+  @keyframes scribble {
+    from { stroke-dashoffset: 200; }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes tilt-idle {
+    0%, 100% { transform: rotate(-1deg); }
+    50%      { transform: rotate(1deg); }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="bouracho-data.jsx"></script>
+<script type="text/babel" src="bouracho-questions.jsx"></script>
+<script type="text/babel" src="bouracho-ui.jsx"></script>
+<script type="text/babel" src="bouracho-screens.jsx"></script>
+<script type="text/babel" src="bouracho-screens-2.jsx"></script>
+<script type="text/babel" src="bouracho-app.jsx"></script>
+</body>
+</html>
